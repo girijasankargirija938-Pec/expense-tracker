@@ -1,0 +1,65 @@
+:root {
+  --bg: #eef3ef; --surface: #ffffff; --ink: #1d2a24; --muted: #66756d;
+  --line: #d5e0d9; --income: #1f7a4d; --expense: #c2412d; --accent: #1d2a24;
+  --income-bg: #e3f3ea; --expense-bg: #fbe8e4;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #121a16; --surface: #1b2620; --ink: #e8f0eb; --muted: #93a79b;
+    --line: #2c3b33; --income: #5fd394; --expense: #ff8f78; --accent: #e8f0eb;
+    --income-bg: #1d3a2b; --expense-bg: #422620; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #121a16; --surface: #1b2620; --ink: #e8f0eb; --muted: #93a79b;
+  --line: #2c3b33; --income: #5fd394; --expense: #ff8f78; --accent: #e8f0eb;
+  --income-bg: #1d3a2b; --expense-bg: #422620; color-scheme: dark;
+}
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: "Nunito Sans", system-ui, sans-serif; line-height: 1.5; }
+.wrap { max-width: 880px; margin: 0 auto; padding: 24px 16px 48px; }
+h1, h2 { font-family: "Fraunces", Georgia, serif; margin: 0; }
+h1 { font-size: 1.9rem; }
+h2 { font-size: 1.2rem; margin-bottom: 12px; }
+header { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 20px; }
+button { font: inherit; cursor: pointer; }
+button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px solid var(--income); outline-offset: 2px; }
+
+.balance { background: var(--accent); color: var(--bg); border-radius: 18px; padding: 24px; margin-bottom: 16px; }
+.balance p { margin: 0; opacity: .8; }
+.balance .amount { font-family: "Fraunces", Georgia, serif; font-size: clamp(2.4rem, 9vw, 3.6rem); font-weight: 800; line-height: 1.1; }
+.split { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 16px; }
+.box { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px; }
+.box small { color: var(--muted); display: block; }
+.box strong { font-size: 1.4rem; }
+#totalIncome { color: var(--income); }
+#totalExpense { color: var(--expense); }
+
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 18px; margin-bottom: 16px; }
+form { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+label { display: grid; gap: 4px; font-weight: 600; font-size: .9rem; }
+.full { grid-column: 1 / -1; }
+input, select { font: inherit; padding: 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--ink); width: 100%; }
+.add-btn { background: var(--accent); color: var(--bg); border: 0; border-radius: 8px; padding: 12px; font-weight: 700; }
+.error { color: var(--expense); font-size: .9rem; min-height: 1.2em; margin: 0; }
+
+.toolbar { display: flex; gap: 8px; align-items: center; justify-content: space-between; flex-wrap: wrap; margin-bottom: 8px; }
+.filters { display: flex; gap: 6px; }
+.filters button { border: 1px solid var(--line); background: var(--bg); color: var(--ink); border-radius: 999px; padding: 6px 14px; }
+.filters button[aria-pressed="true"] { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+ul { list-style: none; margin: 0; padding: 0; }
+li { display: flex; align-items: center; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+li:last-child { border-bottom: 0; }
+li .info { flex: 1; min-width: 0; }
+li .title { font-weight: 700; overflow-wrap: anywhere; }
+li .meta { color: var(--muted); font-size: .85rem; }
+li .money { font-weight: 800; white-space: nowrap; }
+li.income .money { color: var(--income); }
+li.expense .money { color: var(--expense); }
+.del { border: 1px solid var(--line); background: transparent; color: var(--muted); border-radius: 8px; padding: 6px 10px; }
+.del:hover { color: var(--expense); border-color: var(--expense); }
+.empty { color: var(--muted); text-align: center; padding: 20px 0; }
+.ghost { border: 1px solid var(--line); background: var(--surface); color: var(--ink); border-radius: 8px; padding: 8px 12px; }
+
+@media (max-width: 560px) { form { grid-template-columns: 1fr; } }
